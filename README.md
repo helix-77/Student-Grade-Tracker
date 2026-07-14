@@ -1,22 +1,29 @@
-# Student Grade Tracker App
+# Student Grade Tracker App 🎓
 
-A modern, highly polished Flutter application designed to track student subjects, grades, and cumulative academic performance. It features a custom glassmorphism design, local device persistence, dynamic navigation, and clean state management.
-
----
-
-## 🌟 Key Features
-
-1. **Academic Dashboard Overview**: Get real-time stats on your average marks, total subjects, passing lists, and re-examinations.
-2. **Interactive Grade List**: A clean, scrollable list of all subjects displaying names, marks, and color-coded grade badges (A, B, C, F) with swipe-to-delete support.
-3. **Smart Enrollment Form**: Quick validation checks for empty subject fields and invalid score entries (outside the 0–100 range).
-4. **Frosted Glass (Glassmorphism) Visuals**: Sleek dark space styling utilizing BackdropFilter blur overlays, translucent fields, glowing ambient nodes, and custom indicators.
-5. **Local Device Persistence**: Automatically cache and synchronize data to your local device storage so data persists across application reboots.
-6. **Provider State Management**: Implements clean state architecture with zero `setState` statements, relying entirely on Provider notifications.
-7. **Adaptive Theming**: Custom dark and light themes (built from scratch, referencing no default platform styles) toggled live via the AppBar.
+A modern, high-fidelity Flutter application built to help students track their academic subjects, marks, and grades. Features a premium glassmorphic visual style, persistent local storage, responsive tab navigation, and clean state management.
 
 ---
 
-## ⚙️ Grade Threshold Guide
+## 📸 App Preview
+
+![Student Grade Tracker Demo](demo.gif)
+
+---
+
+## ✨ Features
+
+* **Three Integrated Screens**:
+  * **Add Subject Form**: Input subject names and marks with robust validation checks (validates empty fields and locks marks to the `0-100` range).
+  * **Subject List View**: Display all subjects in a clean list featuring custom score info, color-coded grade badges, and **Swipe-to-Delete** dismissal animations.
+  * **Performance Summary**: Interactive dashboard showcasing total counts, average marks, dynamic grade progress indicators, and re-exam warnings.
+* **Premium Glassmorphism Aesthetic**: Beautiful dark space and frosted light styling utilizing backdrop blurs, subtle borders, drop shadows, and glowing ambient background blobs.
+* **Zero `setState` Architecture**: All widget properties and navigation states are managed via `Provider` to keep UI components stateless and lifecycle-optimized.
+* **Persistent Storage**: Data is automatically cached to device cache memory using `shared_preferences`, keeping subjects saved on reload.
+* **Dual theme support**: Built custom Light and Dark theme configs from scratch (zero default themes or hardcoded colors) which adapt dynamically to theme toggle actions.
+
+---
+
+## 🛠️ Grade Threshold Guide
 
 Scoring grade outcomes are calculated dynamically based on marks:
 - **A Grade**: Marks $\ge 80$ (Emerald Green badge)
@@ -26,35 +33,57 @@ Scoring grade outcomes are calculated dynamically based on marks:
 
 ---
 
+## 🏗️ Technical Architecture
+
+```
+lib/
+├── main.dart                  # App bootstrapper, layout overlays, and tab navigation
+├── models/
+│   └── subject.dart           # Subject model with private representation & json serialization
+├── providers/
+│   ├── subjects_provider.dart # Handles cache operations, average score, and passing calculations
+│   └── theme_provider.dart    # Manages light/dark preferences and navigation tab indices
+├── theme/
+│   └── app_theme.dart         # Custom light & dark ThemeData and CustomColors extension
+├── widgets/
+│   └── glass_card.dart        # Reusable frosted glass wrapper layout
+└── screens/
+    ├── add_subject_screen.dart   # Validation forms for subject enrollment
+    ├── subject_list_screen.dart  # ListView card cards list with Dismissibles
+    └── summary_screen.dart       # Dashboard panels with progress charts and grids
+```
+
+---
+
 ## 🚀 Running the Application
 
 ### Prerequisites
-Make sure you have the [Flutter SDK installed](https://docs.flutter.dev/get-started/install).
+Install the [Flutter SDK](https://docs.flutter.dev/get-started/install) on your development machine.
 
-### Steps
-1. Clone the repository and navigate to the project directory:
+### Installation & Run Steps
+1. Navigate to the project directory:
    ```bash
    cd "Assignment 2"
    ```
-2. Install dependencies:
+2. Pull required pub dependencies:
    ```bash
    flutter pub get
    ```
-3. Launch the application:
+3. Run the application:
    ```bash
    flutter run
    ```
 
 ---
 
-## 🧪 Running Tests & Diagnostics
+## 🧪 Diagnostics & Verification
 
-To run the unit test suites and verify grade bracket mapping:
+To run unit and widget tests:
 ```bash
 flutter test
 ```
 
-To run structural static analyzers:
+To run the Dart static compiler analyzer:
 ```bash
 dart analyze
 ```
