@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/subjects_provider.dart';
 import '../providers/theme_provider.dart';
+import '../theme/app_theme.dart';
 import '../widgets/glass_card.dart';
 
 class AddSubjectScreen extends StatefulWidget {
@@ -41,11 +42,14 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
               const SizedBox(width: 12),
               Text(
                 'Added $name successfully!',
-                style: const TextStyle(fontWeight: FontWeight.w600),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ],
           ),
-          backgroundColor: Theme.of(context).colorScheme.secondary,
+          backgroundColor: Theme.of(context).extension<CustomColors>()?.success ?? const Color(0xFF10B981),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),

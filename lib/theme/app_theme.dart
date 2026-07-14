@@ -1,7 +1,34 @@
 import 'package:flutter/material.dart';
 
+class CustomColors extends ThemeExtension<CustomColors> {
+  final Color? success;
+  final Color? info;
+
+  const CustomColors({
+    required this.success,
+    required this.info,
+  });
+
+  @override
+  CustomColors copyWith({Color? success, Color? info}) {
+    return CustomColors(
+      success: success ?? this.success,
+      info: info ?? this.info,
+    );
+  }
+
+  @override
+  CustomColors lerp(ThemeExtension<CustomColors>? other, double t) {
+    if (other is! CustomColors) return this;
+    return CustomColors(
+      success: Color.lerp(success, other.success, t),
+      info: Color.lerp(info, other.info, t),
+    );
+  }
+}
+
 class AppTheme {
-  // Common visual constants (all referenced via Theme.of(context) where possible)
+  // Common visual constants
   static const double glassBlur = 15.0;
   static const double glassOpacity = 0.08;
   static const double glassBorderOpacity = 0.12;
@@ -17,6 +44,13 @@ class AppTheme {
       dividerColor: const Color(0x1FFFFFFF), // Translucent white (12% opacity) for glass borders
       hintColor: const Color(0xFF94A3B8), // Slate 400 (Muted secondary text)
       
+      extensions: const [
+        CustomColors(
+          success: Color(0xFF10B981), // Emerald Green
+          info: Color(0xFF3B82F6), // Blue
+        ),
+      ],
+
       colorScheme: const ColorScheme.dark(
         primary: Color(0xFF6366F1), // Electric Indigo
         primaryContainer: Color(0x266366F1), // Light glowing indigo container
@@ -125,6 +159,13 @@ class AppTheme {
       dividerColor: const Color(0x18000000), // Subtly dark translucent border (9% opacity)
       hintColor: const Color(0xFF64748B), // Slate 500
       
+      extensions: const [
+        CustomColors(
+          success: Color(0xFF059669), // Rich Green
+          info: Color(0xFF2563EB), // Blue
+        ),
+      ],
+
       colorScheme: const ColorScheme.light(
         primary: Color(0xFF4F46E5),
         primaryContainer: Color(0x1A4F46E5),

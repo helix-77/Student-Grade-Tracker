@@ -133,8 +133,14 @@ class SubjectListScreen extends StatelessWidget {
                     ScaffoldMessenger.of(context).clearSnackBars();
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text('Deleted ${subject.name}'),
-                        backgroundColor: Colors.grey[900],
+                        content: Text(
+                          'Deleted ${subject.name}',
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.onError,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        backgroundColor: Theme.of(context).colorScheme.error,
                         behavior: SnackBarBehavior.floating,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
