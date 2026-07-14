@@ -19,7 +19,7 @@ A modern, high-fidelity Flutter application built to help students track their a
 
 You can download the production-ready APK directly onto your Android device:
 
-* **[📥 Download Student Grade Tracker (v1.0.0)](https://github.com/helix-77/Student-Grade-Tracker/releases/download/v1.0.0/app-release.apk)**
+- **[📥 Download Student Grade Tracker (v1.0.0)](https://github.com/helix-77/Student-Grade-Tracker/releases/download/v1.0.0/app-release.apk)**
 
 ---
 
