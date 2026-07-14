@@ -1,5 +1,10 @@
 # Student Grade Tracker App 🎓
 
+[![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=flat-square&logo=Flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-%230175C2.svg?style=flat-square&logo=Dart&logoColor=white)](https://dart.dev)
+[![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white)](https://www.android.com)
+[![GitHub release](https://img.shields.io/github/v/release/helix-77/Student-Grade-Tracker?color=purple&style=flat-square)](https://github.com/helix-77/Student-Grade-Tracker/releases)
+
 A modern, high-fidelity Flutter application built to help students track their academic subjects, marks, and grades. Features a premium glassmorphic visual style, persistent local storage, responsive tab navigation, and clean state management.
 
 ---
@@ -7,6 +12,14 @@ A modern, high-fidelity Flutter application built to help students track their a
 ## 📸 App Preview
 
 <img src="demo.gif" width="300" alt="Student Grade Tracker Demo">
+
+---
+
+## 📲 Download & Install
+
+You can download the production-ready APK directly onto your Android device:
+
+* **[📥 Download Student Grade Tracker (v1.0.0)](https://github.com/helix-77/Student-Grade-Tracker/releases/download/v1.0.0/app-release.apk)**
 
 ---
 
