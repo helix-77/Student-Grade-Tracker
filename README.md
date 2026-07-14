@@ -6,7 +6,7 @@ A modern, high-fidelity Flutter application built to help students track their a
 
 ## 📸 App Preview
 
-![Student Grade Tracker Demo](demo.gif)
+<img src="demo.gif" width="300" alt="Student Grade Tracker Demo">
 
 ---
 
